@@ -12,7 +12,7 @@ dmine is webscraping tool that extract data from social media and convert the ex
 
 # Coding style convention.
 
-You can read about our coding style convention [here](coding_convention).
+You can read about our coding style convention [here](Coding-Convention).
 
 
 
