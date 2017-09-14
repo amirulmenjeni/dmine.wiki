@@ -1,4 +1,4 @@
-## This project is part of internship task under [Pixelated Enterprise](http://www.pixelated.asia).
+## This project is part of internship program under [Pixelated Enterprise](http://www.pixelated.asia).
 
 # About dmine.
 
