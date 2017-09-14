@@ -10,5 +10,9 @@ dmine is webscraping tool that extract data from social media and convert the ex
 
 [Reddit](http://www.reddit.com) is a large community driven social media platform upon which its content are driven by its community.
 
+# Coding style convention.
+
+You can read about our coding style convention [here](coding_convention).
+
 
 
