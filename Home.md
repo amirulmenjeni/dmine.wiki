@@ -8,5 +8,7 @@ dmine is webscraping tool that extract data from social media and convert the ex
 
 # Scraping Reddit.
 
-[Reddit](http://www.reddit.com) is a large community social media platform upon which its content are driven by its community.
+[Reddit](http://www.reddit.com) is a large community driven social media platform upon which its content are driven by its community.
+
+
 
