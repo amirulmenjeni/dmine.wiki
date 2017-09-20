@@ -4,7 +4,7 @@ Dmine employ a scrap filtering technique based on components that make up the wh
 
 Obviously, each sites are constructed with various different components that make each site unique. Therefore, dmine's scrap filtering technique allow developers to define their own components (and its attributes with it) for their users. 
 
-At the end of the day, dmine's scrap filter can help both developers and users in filtering out the data to be collected to a database during webcrawling process. For example, a reddit webcrawler developer can check if a post/submission object named `post` should be scraped or not depending on its title by simply calling the if clause `if post.should_scrape('title', scraped_title_data):`. The user can then simply use the filter `post{/title:"funny" in title}` to only collect posts with a title containing the world "funny".
+At the end of the day, dmine's scrap filter can help both developers and users in filtering out the data to be collected to a database during webcrawling process. For example, a reddit webcrawler developer can check if a post/submission object named `post` should be scraped or not depending on its title by simply calling the if clause `if post.should_scrap('title', scraped_title_data):`. The user can then simply use the filter `post{/title:"funny" in title}` to only collect posts with a title containing the world "funny".
 
 ## Quick Start: Usage
 
