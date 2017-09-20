@@ -10,6 +10,6 @@ At the end of the day, dmine's scrap filter can help both developers and users i
 
 To scrap a target site called `target` with the scrap filter `my_scrap_filter`:
 
-    `dmine target -f my_scrap_filter`
+    dmine target -f my_scrap_filter
 
 ## Quick Start: Defining Components (For Developers)
