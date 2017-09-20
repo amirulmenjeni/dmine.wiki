@@ -17,11 +17,11 @@ and have the string "oblivion" or "fallout" contained in the title from the subr
 
      dmine reddit -f "p{/s:x >= 500/t:'oblivion' in x or 'fallout' in x/r:x == 'gaming'}"
 
-If you think feel that the scrap filter string is a bit unreadable, don't worry! A longer and less compact alternative of the above command would be:
+If you think feel that the scrap filter string is a bit unreadable, don't worry! A longer, but less compact alternative of the above command would be:
 
     dmine reddit -f\
     "post{/score: score >= 500 /title: 'oblivion' in title or 'fallout' in title /subreddit: subreddit == 'gaming'}"
 
-
+The two commands shown above would yield the same result. One difference you can observe between the two commands is that the first variation uses symbols to represent the scrap component (`p` representing `post`) and its options (`s`, `t`, and `r` representing `score`, `title`, and `subreddit` respectively). The second variation use the names of the scrap components and options instead. Another difference is that the placeholder for each scrap option value for the first variation is `x`, but the second variation use its respective scrap option name to improve readability.
 
 ## Quick Start: Defining Components (For Developers)
