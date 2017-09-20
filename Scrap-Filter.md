@@ -12,4 +12,16 @@ To scrap a target site called `target` with the scrap filter `my_scrap_filter`:
 
     dmine target -f my_scrap_filter
 
+For example, to scrape all reddit posts in the front page hot section with at least 5000 upvotes (scores),
+and have the string "oblivion" or "fallout" contained in the title from the subreddit r/gaming:
+
+     dmine reddit -f "p{/s:x >= 500/t:'oblivion' in x or 'fallout' in x/r:x == 'gaming'}"
+
+If you think feel that the scrap filter string is a bit unreadable, don't worry! A longer and less compact alternative of the above command would be:
+
+    dmine reddit -f\
+    "post{/score: score >= 500 /title: 'oblivion' in title or 'fallout' in title /subreddit: subreddit == 'gaming'}"
+
+
+
 ## Quick Start: Defining Components (For Developers)
