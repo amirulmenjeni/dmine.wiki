@@ -19,11 +19,11 @@ To scrap a site using a spider named`my_spider` with the scrap filter `my_scrap_
 For example, to scrape all reddit posts in the front page hot section with at least 5000 upvotes (scores),
 and have the string "oblivion" or "fallout" contained in the title from the subreddit r/gaming:
 
-     dmine reddit -f "p{/s:x >= 500/t:'oblivion' in x or 'fallout' in x/r:x == 'gaming'}"
+     dmine -s reddit -f "p{/s:x >= 500/t:'oblivion' in x or 'fallout' in x/r:x == 'gaming'}"
 
 If you think feel that the scrap filter string is a bit unreadable, don't worry! A longer, but less compact alternative of the above command would be:
 
-    dmine reddit -f\
+    dmine -s reddit -f\
     "post{/score: score >= 500 /title: 'oblivion' in title or 'fallout' in title /subreddit: subreddit == 'gaming'}"
 
 The two commands shown above would yield the same result. One difference you can observe between the two commands is that the first variation uses symbols to represent the scrap component (`p` representing `post`) and its options (`s`, `t`, and `r` representing `score`, `title`, and `subreddit` respectively). The second variation use the names of the scrap components and options instead. Another difference is that the placeholder for each scrap option value for the first variation is `x`, but the second variation use its respective scrap option name to improve readability.
@@ -42,6 +42,4 @@ TODO
 
 To find out the names or symbols of each components supported by a spider called `my_spider`, simply run the command
 
-    dmine -s my_spider -F
-
-## Quick Start: Defining Components (For Developers)
+    dmine -F my_spider
