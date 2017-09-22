@@ -32,7 +32,7 @@ As you may have expected, the general syntax for a scrap filter would be:
 
     component_1{/option_1: value_1 /option_2: value_2 ...} component_2{/option_1: value_1 ...} ...
 
-where `component_N` and `option_N` is the name or symbol (defined by the webcrawler's developer) of the components and options respectively.
+where `component_N` and `option_N` is the name or symbol (defined by the spider's developer) of the components and options respectively.
 
 ### Using scrap filter from a `scrap_filter.json` file.
 
