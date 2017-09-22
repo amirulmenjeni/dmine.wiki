@@ -1,10 +1,10 @@
 # Scrap Filter
 
-Dmine employ a scrap filtering technique based on components that make up the whole target site. Its purpose is to reduce the amount of data collected by the spiders to minimize storage usage with ease. 
+Dmine employ a scrap filtering technique based on the idea that every site are made up of different components with different set of attributes. Its purpose is to reduce the amount of data collected by the spiders to minimize storage usage. 
 
-Taking the popular site [Reddit](https://www.reddit.com) for example, the core components that we can observe from [Reddit](https://www.reddit.com) are the user posts/submissions and user comments. Each of these components hold attributes. Using the same example, some of the attributes that we can see from a reddit post is its title, its score and its author. And some of the attributes that we can see from a user's submitted comment is its comment text and its score.
+Taking the popular site [Reddit](https://www.reddit.com) for example, the core components that we can observe from [Reddit](https://www.reddit.com) are the user posts/submissions and user comments. Each of these components hold attributes. Using the same example, some of the attributes that we can see from a reddit post (user submission) is its title, its score and its author. And some of the attributes that we can see from a user submitted comment is its comment text and its score.
 
-Obviously, each sites are constructed with various different components that make each site unique. Therefore, dmine's scrap filtering technique allow developers to define their own components (and its attributes with it) for their own unique spiders.
+Obviously, each sites are constructed with various different components that make each site unique. Therefore, dmine's scrap filtering technique allow developers to define their own components (and its attributes with it) for their own unique spiders. Read this page about [creating a spider](Creating-A-Spider) to learn more.
 
 At the end of the day, dmine's scrap filter can help both developers and users in filtering out the data to be collected to a database during/after a spider process us running. For example, a reddit spider developer can check if a post/submission object named `post` should be scraped or not depending on its title by simply calling the if clause `if post.should_scrap('title', scraped_title_data):`. The user can then simply use the filter `post{/title:"funny" in title}` to only collect posts with a title containing the world "funny".
 
