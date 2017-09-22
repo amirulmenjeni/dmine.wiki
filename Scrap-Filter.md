@@ -1,4 +1,4 @@
-# Scrap Filter
+# About Dmine's Scrap Filter
 
 Dmine employ a scrap filtering technique based on the idea that every site are made up of different components with different set of attributes. Its purpose is to reduce the amount of data collected by the spiders to minimize storage usage. 
 
@@ -8,7 +8,7 @@ Obviously, each sites are constructed with various different components that mak
 
 At the end of the day, dmine's scrap filter can help both developers and users in filtering out the data to be collected to a database during/after a spider process us running. For example, a reddit spider developer can check if a post/submission object named `post` should be scraped or not depending on its title by simply calling the if clause `if post.should_scrap('title', scraped_title_data):`. The user can then simply use the filter `post{/title:"funny" in title}` to only collect posts with a title containing the world "funny".
 
-## Quick Start: Usage
+# Quick Start: Usage
 
 ### Using scrap filter from command line input argument (-f or --f).
 
