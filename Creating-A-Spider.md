@@ -35,12 +35,9 @@ The basic structure of a spider class would look like this:
             # TODO: Start scraping.
             pass
 
-### Setting  Up Scrap Filter In The Spider Class
+### Setting Up Scrap Filter In The Spider Class
 
-We define our spider's scrap filter inside the `setup_input(self, spider_input)` method, which is an abstract method
-inherited from `DmineSpider` class.
-
-For example, let's say our target site `mydomain` made up of several key components integral to the site's contents: A user submission, and a user profile. Suppose that each user submission have a title and a score rating. And a user profile have generic attributes such as username and number of submissions submitted a particular user has submitted. Obviously, both of these key components (submission, and user profile) can have much more attributes than what was stated. For clarity, we will keep the components and its attributes simple.
+Let's say our target site `mydomain` made up of several key components integral to the site's contents: A user submission, and a user profile. Suppose that each user submission have a title and a score rating. And a user profile have generic attributes such as username and number of submissions submitted a particular user has submitted. Obviously, both of these key components (submission, and user profile) can have much more attributes than what was stated. For clarity, we will keep the components and its attributes simple.
 
 Thus, from the site's description above, we have observed its components (and the attributes with it):
 
@@ -74,7 +71,8 @@ Since we already know the scrap components, its scrap options and the value type
       /                \                   \
     SCRAP_OPTION_1    SCRAP_OPTION_2        ...
 
-Let's begin setting up our code for defining our component group (and therefore, our scrap components):
+Let's begin setting up our code for defining our component group (and therefore, our scrap components). We define our spider's scrap filter inside the `setup_input(self, spider_input)` method, which is an abstract method
+inherited from `DmineSpider` class.:
 
     def setup_filter(component_group):
 
@@ -89,26 +87,73 @@ Let's begin setting up our code for defining our component group (and therefore,
          # Define the scrap options for the component named 'submission'.
          submission.add_option(
              'title', ValueType.STRING_COMPARISON, symbol='t', 
-             help='Title of the submission.'
+             info='Title of the submission.'
          )
          submission.add_option(
              'score', ValueType.INT_RANGE, symbol='s', 
-             help='Range of score of the submission.
+             info='Range of score of the submission.
          )
  
          # Define the scrap options for the component named 'user'.
          user.add_option(
              'text', ValueType.STRING_COMPARISON, symbol='t', 
-             help='Text contained in the comment.'
+             info='Text contained in the comment.'
          )
          user.add_option(
              'score', ValueType.INT_RANGE, symbol='s', 
-             help='The score of the comment.'
+             info='The score of the comment.'
          )
 
 That's it -- we have defined our scrap filter for our spider class. Bravo!
 
 ### Setting Up Spider Input In The Spider Class
 
-The process of setting up spider input isn't far too different from how we [previously set up a scrap filter](#setting-up-scrap-filter-in-the-spider-class).
+The process of setting up spider input isn't far too different from how we [previously set up a scrap filter](Creating-A-Spider#setting--up-scrap-filter-in-the-spider-class). We only need to define our input names and its expected values. You can optionally set their default value, and similar to scrap filter setup, you can optionally assign a (unique) symbol and the info for each spider input.
+
+Suppose we want to allow the user to specify directly the URL of the page to scan. We can use spider input to allow the user to pass a specific URL where a collection of submissions is put. We also allow the user to configure the limit of submisions collected.
+
+We define our spider input inside the `setup_input(self, spider_input)` method, which is another abstract method of `DmineSpider`.
+
+    def setup_input(spider_input):
+        url = Input('url', InputType.STRING, default='/', symbol='u',
+                    info='The URL of the page to scan for submissions.')
+        limit = Input('limit', InputType.INTEGER, default=10, symbol='l',
+                      info='The limit on the number of submissions to be collected.')
+
+And that's how we setup our spider input. In the next section we'll see how we can use the scrap filter and the spider input to help our spider do its job.        
+
 ### Start Scraping.
+
+Once we have set up our spider's [scrap filter](Creating-A-Spider#setting-up-scrap-filter-in-the-spider-class) and [filter input](Creating-A-Spider#setting-up-spider-input-in-the-spider-class), we can finally start controlling the behaviour of our spider inside the `start(self)` method.
+
+    def start(self):
+        # Get the url to scan submissions.
+        scan_url = self.spider_input.get('url').val()
+        
+        # Get the limit on how many submissions to collect.
+        limit = self.spider_input.get('limit').val()
+
+        # 
+        # ...
+        # Collect the submissions using whichever method you prefer,
+        # by using API or scrapy.
+        # ...
+        # 
+   
+        # Get the submission and user scrap components.
+        sub = self.component_group.get('submission')     
+        usr = self.component_group.get('user') 
+
+        submissions_collected = 0
+        for submission in submissions:
+            # Determine if we should scrape this submission before 
+            # adding it to database.
+            if sub.get('title').should_scrap(submission.title) and\
+               sub.get('score').should_scrap(submission.score) and:
+                # TODO: Add submission to database.
+                submissions_collected += 1
+            
+            # Stop collecting submissions when the limit is reached.
+            if submissions_collected == limit:
+                break
+                
