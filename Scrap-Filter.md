@@ -77,6 +77,6 @@ Assigning value types to each scrap option allows for easy validation of the inp
 |---|---|---|---|
 | STRING_COMPARISON | Filtering a component based on its string attribute. | `post{/title: 'awesome' in title and not ('gore' in title)}`| Scrape any post with the string `'awesome'` it the title, and no string `'gore'` must exist in the title.|
 | INT_RANGE | Filtering a component based on its numerical attribute. | `post{/score: score > 0}` | Scrape any post with positive score. |
-| TIME_COMPARISON | Filtering a component based its date and time attribute. | `post{/time-posted: 1y 3M 2d 8h 9m 8s}` | Scrape any post that are within the posted time of 1 year, 3 months, 8 hour, 9 minutes and 8 seconds. |
+| TIME_COMPARISON | Filtering a component based its date and time attribute. | `post{/time-posted: 1y 3M 2d 8h 9m 8s}` | Scrape any post that are within the posted time of 1 year, 3 months, 2 days, 8 hour, 9 minutes and 8 seconds. |
 
  
