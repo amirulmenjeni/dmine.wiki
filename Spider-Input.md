@@ -29,7 +29,6 @@ Thus, we can run the spider like so:
 
     $ dmine -s reddit -i "/scan-subreddit: gaming,nintendo /limit: 500"
 
-According to the detail of the spider input for the `reddit` spider, argument to the `-i` above will make the `reddit`
-spider to only scan from _r/gaming_ and _r/nintendo_. The spider will also scan not more than 500 posts.
+According to the detail of the spider input for the `reddit` spider, argument passed to the optional argument `-i` above will make the `reddit` spider to only scan from _r/gaming_ and _r/nintendo_. The spider will also scan not more than 500 posts.
 
     
