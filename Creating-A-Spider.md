@@ -8,7 +8,7 @@ A spider does three things in general:
 
 # Setting Up A Spider
 
-### Basic class structure of a spider class.
+### Basic Class Structure Of A Spider Class
 
 Suppose you want to create a spider for a scraping http://www.mydomain.com. Each spider has a unique name attribute. It is a good practice to name the spider's name corresponding to its target site's domain. Hence in this case, we'll name our spider `mydomain`.
 
@@ -35,7 +35,7 @@ The basic structure of a spider class would look like this:
             # TODO: Start scraping.
             pass
 
-### Setting up scrap filter in the spider class.
+### Setting  Up Scrap Filter In The Spider Class
 
 We define our spider's scrap filter inside the `setup_input(self, spider_input)` method, which is an abstract method
 inherited from `DmineSpider` class.
@@ -96,6 +96,6 @@ Let's begin setting up our code for defining our component group (and therefore,
 
 That's it -- we have defined our scrap filter for our spider class. Bravo!
 
-### Setting up spider input in the spider class.
+### Setting Up Spider Input In The Spider Class
 
-### Start scraping.
+### Start Scraping.
