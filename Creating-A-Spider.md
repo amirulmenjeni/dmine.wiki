@@ -77,6 +77,9 @@ Let's begin setting up our code for defining our component group (and therefore,
 inherited from `DmineSpider` class.:
 
 ```python
+    # Don't forget to import ScrapComponent class and ValueType class.
+    from scrap_filter import ScrapComponent, ValueType   
+
     def setup_filter(component_group):
 
         # Add scrap component named 'submission'.
@@ -119,6 +122,9 @@ Suppose we want to allow the user to specify directly the URL of the page to sca
 We define our spider input inside the `setup_input(self, spider_input)` method, which is another abstract method of `DmineSpider`.
 
 ```python
+# Don't forget to import Input class.
+from spider_input import Input, InputType
+
 def setup_input(spider_input):
     url = Input('url', InputType.STRING, default='/', symbol='u',
                 info='The URL of the page to scan for submissions.')
@@ -165,4 +171,6 @@ Once we have set up our spider's [scrap filter](Creating-A-Spider#setting-up-scr
             if submissions_collected == limit:
                 break
 ```
+
+We have finished creating our spider.
                 
