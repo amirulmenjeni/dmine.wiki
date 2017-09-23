@@ -10,7 +10,7 @@ A spider does three things in general:
 
 ### Basic class structure of a spider class.
 
-Suppose you want to create a spider for a scraping nothttp://www.mydomain.com. Each spider has a unique name attribute. It is a good practice to name the spider's name corresponding to its target site's domain. Hence in this case, we'll name our spider `mydomain`.
+Suppose you want to create a spider for a scraping http://www.mydomain.com. Each spider has a unique name attribute. It is a good practice to name the spider's name corresponding to its target site's domain. Hence in this case, we'll name our spider `mydomain`.
 
 The basic structure of a spider class would look like this:
 
