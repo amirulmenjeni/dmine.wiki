@@ -136,7 +136,7 @@ Once we have set up our spider's [scrap filter](Creating-A-Spider#setting-up-scr
         # 
         # ...
         # Collect the submissions using whichever method you prefer,
-        # by using API or scrapy.
+        # by e.g. by using an API, from scratch or using scrapy.
         # ...
         # 
    
@@ -147,7 +147,8 @@ Once we have set up our spider's [scrap filter](Creating-A-Spider#setting-up-scr
         submissions_collected = 0
         for submission in submissions:
             # Determine if we should scrape this submission before 
-            # adding it to database.
+            # adding it to database. The filtering of submissions here
+            # is done with the help of the scrap filter defined. 
             if sub.get('title').should_scrap(submission.title) and\
                sub.get('score').should_scrap(submission.score) and:
                 # TODO: Add submission to database.
