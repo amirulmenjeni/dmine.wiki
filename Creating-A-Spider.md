@@ -40,12 +40,12 @@ The basic structure of a spider class would look like this:
 We define our spider's scrap filter inside the `setup_input(self, spider_input)` method, which is an abstract method
 inherited from `DmineSpider` class.
 
-For example, let's say our target site `mydomain` made up of several key components integral to the site's contents: A user submission, a user profile, and a comment post to give a comment to a user submission. Suppose that each user submission have a title and a score rating. And a user profile have generic attributes such as username and number of submissions submitted. The site also keep track of each comment's score. Obviously, each of these key components (submission, user profile, and comments) can have much more attributes that what was stated above. For clarity, we will keep the components and its attributes simple.
+For example, let's say our target site `mydomain` made up of several key components integral to the site's contents: A user submission, a user profile, and a user submission's comment. Suppose that each user submission have a title and a score rating. And a user profile have generic attributes such as username and number of submissions submitted a particular user has submitted. The site also keep track of each comment's score. Obviously, each of these key components (submission, user profile, and comments) can have much more attributes than what was stated. For clarity, we will keep the components and its attributes simple.
 
 Thus, from the site's description above, we have observed its components (and the attributes with it):
 
-- User Submission
-  - Title
+- User Submission  <--- We call this a 'scrap component'.
+  - Title <--- and we call this a 'scrap option'.
   - Score
 
 - User Profile
@@ -56,7 +56,9 @@ Thus, from the site's description above, we have observed its components (and th
   - Text
   - Score
 
-Now, we have some components to set up our scrap filter. We just need to specify what kind of type of value does each component's options filter? Below are the type of value that each option in each component are expected to filter (written in a paranthesis). You can read more about scrap filter's option value types [here](#).
+Now, we have some components to set up our scrap filter. We just need to specify which type of filtering technique does each scrap option use. In other words, what is the value expected by each of the scrap options given? The answer to this depends on what kind of data you want your scrap option of a scrap component to filter; do you want to get a comment post with specific range of score, or do you want to get a submission with a specific title?
+
+You can read more about scrap filter's option filtering types [here](#). Shown below is an example of the type of scrap option value for each scrap option:
 
 - User Submission
   - Title (STRING_COMPARISON)
@@ -70,7 +72,7 @@ Now, we have some components to set up our scrap filter. We just need to specify
   - Text (STRING_COMPARISON)
   - Score (INT_RANGE)
 
-
+Since we already know the scrap components, its scrap options and the value types, we can finally set up our scrap filter. The whole thing shown above combined is what we call _Component Group_.
 
 ### Setting up spider input in the spider class.
 
