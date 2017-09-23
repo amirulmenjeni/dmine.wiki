@@ -37,6 +37,41 @@ The basic structure of a spider class would look like this:
 
 ### Setting up scrap filter in the spider class.
 
+We define our spider's scrap filter inside the `setup_input(self, spider_input)` method, which is an abstract method
+inherited from `DmineSpider` class.
+
+For example, let's say our target site `mydomain` made up of several key components integral to the site's contents: A user submission, a user profile, and a comment post to give a comment to a user submission. Suppose that each user submission have a title and a score rating. And a user profile have generic attributes such as username and number of submissions submitted. The site also keep track of each comment's score. Obviously, each of these key components (submission, user profile, and comments) can have much more attributes that what was stated above. For clarity, we will keep the components and its attributes simple.
+
+Thus, from the site's description above, we have observed its components (and the attributes with it):
+
+- User Submission
+  - Title
+  - Score
+
+- User Profile
+  - Username
+  - Submission Count
+
+- Comments
+  - Text
+  - Score
+
+Now, we have some components to set up our scrap filter. We just need to specify what kind of type of value does each component's options filter? Below are the type of value that each option in each component are expected to filter (written in a paranthesis). You can read more about scrap filter's option value types [here](#).
+
+- User Submission
+  - Title (STRING_COMPARISON)
+  - Score (INT_RANGE)
+
+- User Profile
+  - Username (STRING_COMPARISON)
+  - Submission Count (INT_RANGE)
+
+- Comments
+  - Text (STRING_COMPARISON)
+  - Score (INT_RANGE)
+
+
+
 ### Setting up spider input in the spider class.
 
 ### Start scraping.
