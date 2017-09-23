@@ -40,8 +40,40 @@ where `component_N` and `option_N` is the name or symbol (defined by the spider'
 
 To find out the names or symbols of each components supported by a spider called `my_spider`, simply run the command
 
-    dmine -F my_spider
+    $ dmine -F my_spider
 
+For example, to see the scrap components of a spider named `reddit`, run:
+
+```
+$ dmine -F reddit
+
+post (p):
+A user submitted content to a subreddit (i.e. submission). Not to be confused with a comment.
+    title (t): 
+        Value type : STRING_COMPARISON
+        Info       : The title of the post.
+    score (s): 
+        Value type : INT_RANGE
+        Info       : The score of the post (i.e. upvotes/downvotes).
+    subreddit (r): 
+        Value type : STRING_COMPARISON
+        Info       : (No info available)
+    allow-subreddit (A): 
+        Value type : LIST
+        Info       : Specify which subreddit(s) allowed to be scraped.
+    block-subreddit (B): 
+        Value type : LIST
+        Info       : Specify which subreddit(s) not allowed to be scraped.
+
+comment (c):
+A user submitted comment to a particular post.
+    text (t): 
+        Value type : STRING_COMPARISON
+        Info       : 
+    score (s): 
+        Value type : INT_RANGE
+        Info       : 
+```
 ### Value Types Of Scrap Options
 
 Assigning value types to each scrap option allows for easy validation of the input given by the user. It also helps in telling the user to know how to filter a certain scrap component using the scrap component's options. The following table summarizes the currently available value types for scrap options.
