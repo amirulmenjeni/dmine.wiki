@@ -20,7 +20,7 @@ To know the inputs expected by a specfic spider (e.g. `reddit`), run the followi
         Default value : None
         Info          : The limit on how many posts will be scanned.
 
-We can see from the output above the input arguments (`scan-subreddit`, `limit`) and their respective data type, default value and info.
+We can see from the output above the input arguments (`scan-subreddit`, `limit`) and their respective symbol, input data type, default value, and info.
 
 ### Passing spider input for a specific spider.
 
