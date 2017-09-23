@@ -79,13 +79,14 @@ Let's begin setting up our code for defining our component group (and therefore,
     def setup_filter(component_group):
 
         # Add scrap component named 'submission'.
-        component_group.add(ScrapComponent('submission', symbol='p', help='A user submission.')
+        submission = ScrapComponent('submission', symbol='p', help='A user submission.')
+        component_group.add(submission)
 
          # Add scrap component named 'user'.
-        component_group.add(ScrapComponent('user', symbol='u',help='A user of mydomain.'))
+        user = ScrapComponent('user', symbol='u',help='A user of mydomain.')
+        component_group.add(user)
 
          # Define the scrap options for the component named 'submission'.
-         submission = component_group.get('submission')
          submission.add_option(
              'title', ValueType.STRING_COMPARISON, symbol='t', 
              help='Title of the submission.'
@@ -96,7 +97,6 @@ Let's begin setting up our code for defining our component group (and therefore,
          )
  
          # Define the scrap options for the component named 'user'.
-         user = component_group.get('user')
          user.add_option(
              'text', ValueType.STRING_COMPARISON, symbol='t', 
              help='Text contained in the comment.'
@@ -110,4 +110,5 @@ That's it -- we have defined our scrap filter for our spider class. Bravo!
 
 ### Setting Up Spider Input In The Spider Class
 
+The process of setting up spider input isn't far too different from how we [previously set up a scrap filter](#Setting  Up Scrap Filter In The Spider Class).
 ### Start Scraping.
