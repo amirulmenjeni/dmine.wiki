@@ -44,33 +44,33 @@ For example, let's say our target site `mydomain` made up of several key compone
 
 Thus, from the site's description above, we have observed its components (and the attributes with it):
 
-- User Submission  <--- We call this a 'scrap component'.
-  - Title <--- and we call this a 'scrap option'.
-  - Score
+    - User Submission  <--- We call this a 'scrap component'.
+        - Title <--- and we call this a 'scrap option'.
+        - Score
 
-- User Profile
-  - Username
-  - Submission Count
+    - User Profile
+        - Username
+        - Submission Count
 
-- Comments
-  - Text
-  - Score
+    - Comments
+        - Text
+        - Score
 
 Now, we have some components to set up our scrap filter. We just need to specify which type of filtering technique does each scrap option use. In other words, what is the value expected by each of the scrap options given? The answer to this depends on what kind of data you want your scrap option of a scrap component to filter; do you want to get a comment post with specific range of score, or do you want to get a submission with a specific title?
 
 You can read more about scrap filter's option filtering types [here](#). Shown below is an example of the type of scrap option value for each scrap option:
 
-- User Submission
-  - Title (STRING_COMPARISON)
-  - Score (INT_RANGE)
+    - User Submission
+        - Title (STRING_COMPARISON)
+        - Score (INT_RANGE)
 
-- User Profile
-  - Username (STRING_COMPARISON)
-  - Submission Count (INT_RANGE)
+    - User Profile
+        - Username (STRING_COMPARISON)
+        - Submission Count (INT_RANGE)
 
-- Comments
-  - Text (STRING_COMPARISON)
-  - Score (INT_RANGE)
+    - Comments
+        - Text (STRING_COMPARISON)
+        - Score (INT_RANGE)
 
 Since we already know the scrap components, its scrap options and the value types, we can finally set up our scrap filter. The whole thing shown above combined is what we call _component group_. In other words, a component group is what holds the scrap components together. The diagram below summarize the structure of a component group:
 
