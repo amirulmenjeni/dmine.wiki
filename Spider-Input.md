@@ -10,7 +10,7 @@ In contrast to [Scrap Filter](Scrap-Filter), the purpose of the spider input is 
 
 To know the inputs expected by a specfic spider (e.g. `reddit`), run the following command:
 
-    $ dmine -I spider
+    $ dmine -I reddit
     scan-subreddit (r):
         Input type    : STRING
         Default value : all
