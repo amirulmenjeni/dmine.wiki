@@ -10,7 +10,7 @@ In contrast to [Scrap Filter](wiki/Scrap-Filter), the purpose of the spider inpu
 
 To know the inputs expected by a specfic spider (e.g. `reddit`), run the following command:
 
-   $ dmine -I spider
+    $ dmine -I spider
     scan-subreddit (r):
         Input type    : STRING
         Default value : all
@@ -24,7 +24,7 @@ We can see from the output above the input arguments (`scan-subreddit`, `limit`)
 
 ### Passing spider input for a specific spider.
 
-Suppose that we want to run the `reddit` spider (whose spider input detail is shown in [this section](#Spider-Input-obtaining-the-available-spider-input-for-a-specific-spider)). And suppose we only want to scan some specific subreddits instead of using the default subreddit _r/all_. We also want to limit the number of posts scanned to 500.
+Suppose that we want to run the `reddit` spider (whose spider input detail is shown in [this section](#obtaining-the-available-spider-input-for-a-specific-spider)). And suppose we only want to scan some specific subreddits instead of using the default subreddit _r/all_. We also want to limit the number of posts scanned to 500.
 Thus, we can run the spider like so:
 
     $ dmine -s reddit -i "/scan-subreddit: gaming,nintendo /limit: 500"
