@@ -72,7 +72,43 @@ You can read more about scrap filter's option filtering types [here](#). Shown b
   - Text (STRING_COMPARISON)
   - Score (INT_RANGE)
 
-Since we already know the scrap components, its scrap options and the value types, we can finally set up our scrap filter. The whole thing shown above combined is what we call _Component Group_.
+Since we already know the scrap components, its scrap options and the value types, we can finally set up our scrap filter. The whole thing shown above combined is what we call _component group_. In other words, a component group is what holds the scrap components together. The diagram below summarize the structure of a component group:
+
+             COMPONENT_GROUP
+            /        \       \       
+          /            \       \
+    SCRAP_COMPONENT_1  ...  SCRAP_COMPONENT_2
+        /            \                    \
+      /                \                   \
+    SCRAP_OPTION_1    SCRAP_OPTION_2        ...
+
+Let's begin setting up our code for defining our component group (and therefore, our scrap components):
+
+    def setup_filter(component_group):
+
+        # Add scrap component named 'submission'.
+        component_group.add(
+            ScrapComponent(
+                'submission', ValueType.STRING_COMPARISON, symbol='p',
+                help='A user submission.'
+            )
+         )
+
+         # Add scrap component named 'user'.
+        component_group.add(
+            ScrapComponent(
+                'user', ValueType.STRING_COMPARISON, symbol='u',
+                help='A user of mydomain.'
+            )
+         )
+
+        # Add scrap component named 'comment'.
+        component_group.add(
+            ScrapComponent(
+                'comment', ValueType.STRING_COMPARISON, symbol='p',
+                help='A user submitted comment.'
+            )
+         )
 
 ### Setting up spider input in the spider class.
 
