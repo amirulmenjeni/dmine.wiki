@@ -115,7 +115,7 @@ That's it -- we have defined our scrap filter for our spider class. Bravo!
 
 ### Setting Up Spider Input In The Spider Class
 
-The process of setting up spider input isn't far too different from how we [previously set up a scrap filter](Creating-A-Spider#setting--up-scrap-filter-in-the-spider-class). We only need to define our input names and its expected values. You can optionally set their default value, and similar to scrap filter setup, you can optionally assign a (unique) symbol and the info for each spider input.
+The process of setting up spider input isn't far too different from how we [previously set up a scrap filter](Creating-A-Spider#setting-up-scrap-filter-in-the-spider-class). We only need to define our input names and its expected values. You can optionally set their default value, and similar to scrap filter setup, you can optionally assign a (unique) symbol and the info for each spider input.
 
 Suppose we want to allow the user to specify directly the URL of the page to scan. We can use spider input to allow the user to pass a specific URL where a collection of submissions is put. We also allow the user to configure the limit of submisions collected.
 
