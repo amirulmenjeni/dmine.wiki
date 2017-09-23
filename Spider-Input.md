@@ -2,7 +2,7 @@
 
 A spider input is basically an argument to be passed from to the spider. It is up to the spider developer to specify what input (and what kind of data it is) to be passed to the spider, as well as what is it used for. 
 
-In contrast to [Scrap Filter](wiki/Scrap-Filter), the purpose of the spider input is not to be used as a filtering mechanism, but simply to pass data to the spider. For example, a spider may allow the user to choose a specific URL to scan instead of using a filter to scan the whole site and look for that specific URL. Clearly, obtaining the needle directly from the user is much more faster than looking for a needle in a haystack.
+In contrast to [Scrap Filter](Scrap-Filter), the purpose of the spider input is not to be used as a filtering mechanism, but simply to pass data to the spider. For example, a spider may allow the user to choose a specific URL to scan instead of using a filter to scan the whole site and look for that specific URL. Clearly, obtaining the needle directly from the user is much more faster than looking for a needle in a haystack.
 
 # Quick Start: Usage
 
