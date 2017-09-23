@@ -8,6 +8,8 @@ Obviously, each sites are constructed with various different components that mak
 
 At the end of the day, dmine's scrap filter can help both developers and users in filtering out the data to be collected to a database during/after a spider process us running. For example, a reddit spider developer can check if a post/submission object named `post` should be scraped or not depending on its title by simply calling the if clause `if post.should_scrap('title', scraped_title_data):`. The user can then simply use the filter `post{/title:"funny" in title}` to only collect posts with a title containing the world "funny".
 
+**Note**: The scrap filter's purpose is decide whether or not a component of the target site should be scrapped or not. To pass data from user-input to the spider, see [Spider Input](http://github.com/amirulmenjeni/wiki/Spider-Input).
+
 # Quick Start: Usage
 
 ### Using scrap filter from command line input argument (-f or --f).
