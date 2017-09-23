@@ -58,21 +58,15 @@ A user submitted content to a subreddit (i.e. submission). Not to be confused wi
     subreddit (r): 
         Value type : STRING_COMPARISON
         Info       : (No info available)
-    allow-subreddit (A): 
-        Value type : LIST
-        Info       : Specify which subreddit(s) allowed to be scraped.
-    block-subreddit (B): 
-        Value type : LIST
-        Info       : Specify which subreddit(s) not allowed to be scraped.
 
 comment (c):
 A user submitted comment to a particular post.
     text (t): 
         Value type : STRING_COMPARISON
-        Info       : 
+        Info       : (No info available)
     score (s): 
         Value type : INT_RANGE
-        Info       : 
+        Info       : (No info available)
 ```
 ### Value Types Of Scrap Options
 
