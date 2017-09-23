@@ -14,6 +14,7 @@ Suppose you want to create a spider for a scraping http://www.mydomain.com. Each
 
 The basic structure of a spider class would look like this:
 
+```python
     from dmine_spider import DmineSpider    
 
     class MyDomainSpider(DmineSpider):
@@ -34,6 +35,7 @@ The basic structure of a spider class would look like this:
         def start(self):
             # TODO: Start scraping.
             pass
+```
 
 ### Setting Up Scrap Filter In The Spider Class
 
@@ -74,6 +76,7 @@ Since we already know the scrap components, its scrap options and the value type
 Let's begin setting up our code for defining our component group (and therefore, our scrap components). We define our spider's scrap filter inside the `setup_input(self, spider_input)` method, which is an abstract method
 inherited from `DmineSpider` class.:
 
+```python
     def setup_filter(component_group):
 
         # Add scrap component named 'submission'.
@@ -103,6 +106,7 @@ inherited from `DmineSpider` class.:
              'score', ValueType.INT_RANGE, symbol='s', 
              info='The score of the comment.'
          )
+```
 
 That's it -- we have defined our scrap filter for our spider class. Bravo!
 
@@ -114,11 +118,13 @@ Suppose we want to allow the user to specify directly the URL of the page to sca
 
 We define our spider input inside the `setup_input(self, spider_input)` method, which is another abstract method of `DmineSpider`.
 
-    def setup_input(spider_input):
-        url = Input('url', InputType.STRING, default='/', symbol='u',
-                    info='The URL of the page to scan for submissions.')
-        limit = Input('limit', InputType.INTEGER, default=10, symbol='l',
-                      info='The limit on the number of submissions to be collected.')
+```python
+def setup_input(spider_input):
+    url = Input('url', InputType.STRING, default='/', symbol='u',
+                info='The URL of the page to scan for submissions.')
+    limit = Input('limit', InputType.INTEGER, default=10, symbol='l',
+                  info='The limit on the number of submissions to be collected.')
+```
 
 And that's how we setup our spider input. In the next section we'll see how we can use the scrap filter and the spider input to help our spider do its job.        
 
@@ -126,6 +132,7 @@ And that's how we setup our spider input. In the next section we'll see how we c
 
 Once we have set up our spider's [scrap filter](Creating-A-Spider#setting-up-scrap-filter-in-the-spider-class) and [filter input](Creating-A-Spider#setting-up-spider-input-in-the-spider-class), we can finally start controlling the behaviour of our spider inside the `start(self)` method.
 
+```python
     def start(self):
         # Get the url to scan submissions.
         scan_url = self.spider_input.get('url').val()
@@ -150,11 +157,12 @@ Once we have set up our spider's [scrap filter](Creating-A-Spider#setting-up-scr
             # adding it to database. The filtering of submissions here
             # is done with the help of the scrap filter defined. 
             if sub.get('title').should_scrap(submission.title) and\
-               sub.get('score').should_scrap(submission.score) and:
+               sub.get('score').should_scrap(submission.score):
                 # TODO: Add submission to database.
                 submissions_collected += 1
             
             # Stop collecting submissions when the limit is reached.
             if submissions_collected == limit:
                 break
+```
                 
