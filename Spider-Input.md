@@ -6,7 +6,7 @@ In contrast to [Scrap Filter](Scrap-Filter), the purpose of the spider input is 
 
 # Quick Start: Usage
 
-### Obtaining the available spider input for a specific spider.
+### Getting The Detail Of A Spider Input For A Specific Spider
 
 To know the inputs expected by a specfic spider (e.g. `reddit`), run the following command:
 
@@ -22,7 +22,7 @@ To know the inputs expected by a specfic spider (e.g. `reddit`), run the followi
 
 We can see from the output above the input arguments (`scan-subreddit`, `limit`) and their respective symbol, input data type, default value, and info.
 
-### Passing spider input for a specific spider.
+### Passing A Spider Input 
 
 Suppose that we want to run the `reddit` spider (whose spider input detail is shown in [this section](#obtaining-the-available-spider-input-for-a-specific-spider)). And suppose we only want to scan some specific subreddits instead of using the default subreddit _r/all_. We also want to limit the number of posts scanned to 500.
 Thus, we can run the spider like so:
