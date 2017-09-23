@@ -53,7 +53,7 @@ Thus, from the site's description above, we have observed its components (and th
 
 Now, we have some components to set up our scrap filter. We just need to specify which type of filtering technique does each scrap option use. In other words, what is the value expected by each of the scrap options given? The answer to this depends on what kind of data you want your scrap option of a scrap component to filter; do you want to get a comment post with specific range of score, or do you want to get a submission with a specific title?
 
-You can read more about scrap filter's option filtering types [here](#). Shown below is an example of the type of scrap option value for each scrap option:
+You can read more about the different types of scrap filter option value [here](Scrap-Filter#value-types-of-scrap-options). Shown below is an example of the type of scrap option value for each scrap option:
 
     - User Submission
         - Title (STRING_COMPARISON)
