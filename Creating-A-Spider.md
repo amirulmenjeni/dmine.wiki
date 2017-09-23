@@ -86,13 +86,25 @@ Let's begin setting up our code for defining our component group (and therefore,
 
          # Define the scrap options for the component named 'submission'.
          submission = component_group.get('submission')
-         submission.add_option('title', ValueType.STRING_COMPARISON, symbol='t', help='Title of the submission.')
-         submission.add_option('score', ValueType.INT_RANGE, symbol='s', help='Range of score of the submission.)
+         submission.add_option(
+             'title', ValueType.STRING_COMPARISON, symbol='t', 
+             help='Title of the submission.'
+         )
+         submission.add_option(
+             'score', ValueType.INT_RANGE, symbol='s', 
+             help='Range of score of the submission.
+         )
  
          # Define the scrap options for the component named 'user'.
          user = component_group.get('user')
-         user.add_option('text', ValueType.STRING_COMPARISON, symbol='t', help='Text contained in the comment.')
-         user.add_option('score', ValueType.INT_RANGE, symbol='s', help='The score of the comment.')
+         user.add_option(
+             'text', ValueType.STRING_COMPARISON, symbol='t', 
+             help='Text contained in the comment.'
+         )
+         user.add_option(
+             'score', ValueType.INT_RANGE, symbol='s', 
+             help='The score of the comment.'
+         )
 
 That's it -- we have defined our scrap filter for our spider class. Bravo!
 
