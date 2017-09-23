@@ -110,5 +110,5 @@ That's it -- we have defined our scrap filter for our spider class. Bravo!
 
 ### Setting Up Spider Input In The Spider Class
 
-The process of setting up spider input isn't far too different from how we [previously set up a scrap filter](#Setting  Up Scrap Filter In The Spider Class).
+The process of setting up spider input isn't far too different from how we [previously set up a scrap filter](#Setting-Up-Scrap-Filter-In-The-Spider-Class).
 ### Start Scraping.
