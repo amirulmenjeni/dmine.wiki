@@ -12,7 +12,7 @@ At the end of the day, dmine's scrap filter can help both developers and users i
 
 # Quick Start: Usage
 
-### Using scrap filter from command line input argument (-f or --f).
+### Using Scrap Filter
 
 To scrap a site using a spider named`my_spider` with the scrap filter `my_scrap_filter`:
 
@@ -36,12 +36,20 @@ As you may have expected, the general syntax for a scrap filter would be:
 
 where `component_N` and `option_N` is the name or symbol (defined by the spider's developer) of the components and options respectively.
 
-### Using scrap filter from a `scrap_filter.json` file.
-
-TODO
-
-### How do I know the names or symbols of each components and options for different spider?
+### Getting The Detail Of A Given Spider's Scrap Filter
 
 To find out the names or symbols of each components supported by a spider called `my_spider`, simply run the command
 
     dmine -F my_spider
+
+### Value Types Of Scrap Options
+
+Assigning value types to each scrap option allows for easy validation of the input given by the user. It also helps in telling the user to know how to filter a certain scrap component using the scrap component's options. The following table summarizes the currently available value types for scrap options.
+
+| Type | Used For | Examples | Explanation
+------------------------------
+| STRING_COMPARISON | Filtering a component based on its string attribute | `x in title and not ('gore' in title)` |
+| INT_RANGE | Filterng a component based on its numerical attribute | `x == 10` or `3 > x >= 7` |
+| TIME_COMPARISON | Filtering a component based its date and time attribute | `1y 3M 2d 8h 9m 8s` |
+
+ 
