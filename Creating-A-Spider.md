@@ -4,7 +4,7 @@ A spider does three things in general:
 - Define its [Scrap Filter](Scrap-Filter) and its [Spider Input](Spider-Input).
 - Take in user's input ([Scrap Filter](Scrap-Filter) for filtering and [Spider Input](Spider-Input) for passing data),
   and use the input to determine spider's behaviour.
-- Store the scraped items to a database.
+- Pass the scraped items to the generator (by using the `yield` operator) in the `start(self)` method.
 
 # Setting Up A Spider
 
