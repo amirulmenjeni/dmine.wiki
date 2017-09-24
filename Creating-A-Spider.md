@@ -75,8 +75,8 @@ Since we already know the scrap components, its scrap options and the value type
       /                \                   \
     SCRAP_OPTION_1    SCRAP_OPTION_2        ...
 
-Let's begin setting up our code for defining our component group (and therefore, our scrap components). We define our spider's scrap filter inside the `setup_input(self, spider_input)` method, which is an abstract method
-inherited from `DmineSpider` class.:
+Let's begin setting up our code for defining our component group (and therefore, our scrap components). We define our spider's scrap filter inside the `setup_filter(self, spider_input)` method, which is an abstract method
+inherited from `DmineSpider` class:
 
 ```python
     # Don't forget to import ScrapComponent class and ValueType class.
