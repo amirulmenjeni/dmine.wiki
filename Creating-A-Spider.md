@@ -160,8 +160,7 @@ Once we have set up our spider's [scrap filter](Creating-A-Spider#setting-up-scr
         submissions_collected = 0
         for submission in submissions:
             # Determine if we should scrape this submission before 
-            # adding it to database. The filtering of submissions here
-            # is done with the help of the scrap filter defined. 
+            # adding it sending it to output.
             if sub.get('title').should_scrap(submission.title) and\
                sub.get('score').should_scrap(submission.score):
                 yield {
