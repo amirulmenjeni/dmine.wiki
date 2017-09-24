@@ -164,7 +164,10 @@ Once we have set up our spider's [scrap filter](Creating-A-Spider#setting-up-scr
             # is done with the help of the scrap filter defined. 
             if sub.get('title').should_scrap(submission.title) and\
                sub.get('score').should_scrap(submission.score):
-                # TODO: Add submission to database.
+                yield {
+                    'title': submission.title,
+                    'score': submission.score
+                }
                 submissions_collected += 1
             
             # Stop collecting submissions when the limit is reached.
