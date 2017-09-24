@@ -34,6 +34,8 @@ The basic structure of a spider class would look like this:
         # taking into account its scrap filter and its spider input.
         def start(self):
             # TODO: Start scraping.
+
+            yield { 'field_1': 'value_1', 'field_2': 'value_2', ... }
             pass
 ```
 
