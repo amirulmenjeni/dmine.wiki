@@ -18,7 +18,7 @@ To scrap a site using a spider named`my_spider` with the scrap filter `my_scrap_
 
     dmine -s my_spider -f my_scrap_filter
 
-For example, to scrape all reddit posts in the front page hot section with at least 5000 upvotes (scores),
+For example, to scrape all reddit posts from the default subreddit (_r/all_) with at least 5000 upvotes (scores),
 and have the string "oblivion" or "fallout" contained in the title from the subreddit r/gaming:
 
      dmine -s reddit -f "p{/s:x >= 500/t:'oblivion' in x or 'fallout' in x/r:x == 'gaming'}"
