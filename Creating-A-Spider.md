@@ -104,12 +104,12 @@ inherited from `DmineSpider` class:
  
          # Define the scrap options for the component named 'user'.
          user.add_option(
-             'text', ValueType.STRING_COMPARISON, symbol='t', 
-             info='Text contained in the comment.'
+             'username', ValueType.STRING_COMPARISON, symbol='t', 
+             info='The user's username string.'
          )
          user.add_option(
-             'score', ValueType.INT_RANGE, symbol='s', 
-             info='The score of the comment.'
+             'submission-count', ValueType.INT_RANGE, symbol='s', 
+             info='The user's submission count.'
          )
 ```
 
