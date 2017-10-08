@@ -52,9 +52,11 @@ What components exists in a target website is in the liberty of
 the spider's developer to define. For example, if our target 
 website `mydomain` is a generic forum website where there exists registered
 users, sub-forums, and several instances of forum threads in 
-each sub-forums, you may want to call each of these
-items a different components, and each of these unique components
-should have different attributes that define it.
+each sub-forums, you may want to distinguish each of these
+items as different components, and each of these unique components
+should have different attributes that make its instance as unique
+as possible (e.g. usernames for the user component, titles for
+the thread components, etc).
 
 With these three components in our hand, we can then define them in our
 spider's scrape filter by overwriting the *abstract method* called
