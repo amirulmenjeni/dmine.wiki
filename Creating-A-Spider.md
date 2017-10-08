@@ -94,8 +94,14 @@ let the user specify the title of the sub-forums to scrape from.
 ```python
     # ...Continuation
  
+    # Allow our user to specify which sub-forum to scrape.
     sf.add_var('sub_forums', default='all',\
                info='A comma separated list of sub-forum titles to scrape from.')
+
+    # Allow our user to skip scraping the threads in each
+    # scanned sub-forum.
+    sf.add_var('skip_threads', default=False, type=bool,
+               info='If this set to True, then all threads will be skipped.')
 ```
 
 We set the default value of the argument variable called `sub_forums` to 'all'.
@@ -122,12 +128,67 @@ And then we can pass the method `__type_to_list` to the `type` parameter.
     # ['animals', 'technologies', 'puzzles'], i.e a list object.
     sf.add_var('sub_forums', default='all', type=MyDomainSpider.__type_to_list,\ 
                info='A comma separated list of sub-forum titles to scrape from.')
+
+    sf.add_var('skip_threads', default=False, type=bool,
+               info='If this set to True, then all threads will be skipped.')
 ```
 
 We have finished defining our Scrape Filter. In the next section, we'll see how we 
 can use our `ScrapeFilter` object to help our spider filter data easily.
 
+# Running The Spider
+
 ### Scraping And Filtering Data
+
+A spider's duty begins at the *abstract method* called `start(self, sf)`. Note the `sf` parameter
+of this method. This is the same `ScrapeFilter` object that we have defined in the 
+`setup_filter(self, sf)` method.
+
+The skeleton inside the `start(self, sf)` should look more or less like this:
+
+```python
+def start(self, sf):
+   # Collecting data.
+   # .
+   # .
+   # .
+   # Obtained sub_forum objects which contains thread objects.
+   # (Note this is just an example of what may be the 
+   #  extracted data. The form of your extracted data depends on
+   #  your own approach of scraping)
+   
+   for sub_forum in sub_forums_list:
+      # Set the attribute value of the current iterateration
+      # of sub_forums_list.
+      sf.get('sub_forum').set_attr_val(
+          title=sub_forum.title,
+          thread_count=sub_forum.thread_count
+      )   
+
+      # SFL will determine whether or not the 'sub_forum'
+      # component should be scraped.
+      if sf.get('sub_forum').should_scrape():
+           yield ComponentLoader('sub_forum')
+      
+      # Skip scanning the threads of inside this sub-forum
+      # if the user specified it.
+      if sf.ret('skip_threads'):
+          continue
+
+      for thread in sub_forum.threads:
+          # Similarly, set the attribute value of the
+          # current iteration of the threads in the
+          # current sub_forum.
+          sf.get('thread').set_attr_val(
+              title=thread.title,
+              author=thread.author
+          )
+
+          # SFL will determine if this thread should
+          # be scraped or not.
+          if sf.get('thread').should_scrape():
+              yield ComponentLoader('thread')
+```
 
 pass
 
