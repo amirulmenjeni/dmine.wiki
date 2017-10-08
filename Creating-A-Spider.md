@@ -117,6 +117,9 @@ And then we can pass the method `__type_to_list` to the `type` parameter.
 ```python
    # ...Continuation
 
+    # If the passed value is 'animals, technologies, puzzles', then
+    # by the type __type_to_list, the passed value will be stored as 
+    # ['animals', 'technologies', 'puzzles'], i.e a list object.
     sf.add_var('sub_forums', default='all', type=MyDomainSpider.__type_to_list,\ 
                info='A comma separated list of sub-forum titles to scrape from.')
 ```
