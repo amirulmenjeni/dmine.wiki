@@ -190,6 +190,10 @@ def start(self, sf):
               yield ComponentLoader('thread')
 ```
 
+Note that in the example code above, we use `ScrapeFilter.get(component_name)`
+method to get a component object, and `ScrapeFilter.ret(variable_name)` to
+retrieve the value of a given argument variable.
+
 pass
 
 We have finished creating our spider.
