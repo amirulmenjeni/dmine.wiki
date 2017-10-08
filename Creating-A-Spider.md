@@ -45,17 +45,43 @@ module.
 
 ### Defining The Spider's Scrape Filter
 
-A Scrape Filter is an object composed of components used to filter scraped 
+A `ScrapeFilter` is an object composed of components used to filter scraped 
 data and argument variables to pass user-input into the spider. 
 
 What components exists in a target website is in the liberty of
-the spider's developer to define. For example, if your target 
-website is a generic forum website where there are users,
-sub-forums and a forum thread, you may want to call each of these
+the spider's developer to define. For example, if our target 
+website `mydomain` is a generic forum website where there exists registered
+users, sub-forums, and several instances of forum threads in 
+each sub-forums, you may want to call each of these
 items a different components, and each of these unique components
-should have different attributes that defines the component.
+should have different attributes that define it.
 
+With these three components in our hand, we can then define them in our
+spider's scrape filter by overwriting the *abstract method* called
+`setup_filter(self, sf)`. The `sf` parameter is the `ScrapeFilter` object
+we want to define for our spider.
 
+```python
+def setup_filter(self, sf):
+    # Defining the components.
+    sf.add_com('user', info='A registered user in the forum.')
+    sf.add_com('sub_forum', info='A sub-forum.')
+    sf.add_com('thread', info='An instance of a thread in a sub-forum.')
+
+    # Defining each component's attribute.
+    user = sf.get('user')
+    user.add('username', info='The username of the registered user.')
+    user.add('age', info='The age of the user.')
+    
+    sub_forum = sf.get('sub_forum')
+    sub_forum.add('title', info='The title of the sub-forum.')
+    sub_forum.add('thread_count', info='The number of threads created in the sub-forum.')
+
+    thread = sf.get('thread')
+    thread.add('title', info='The title of the thread.')
+    thread.add('author', info='The username of the author who started the thread.')
+
+```
 
 We have finished creating our spider.
                 
