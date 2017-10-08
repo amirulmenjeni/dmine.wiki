@@ -20,9 +20,4 @@ the word 'funny' like so:
 post { score > 0 and 'funny' in title }
 ```
 
-# Coding Style (For Devs)
-
-You can read about our coding style convention [here](Coding-Convention).
-
-
 
