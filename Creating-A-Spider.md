@@ -83,6 +83,40 @@ def setup_filter(self, sf):
     thread.add('title', info='The title of the thread.')
     thread.add('author', info='The username of the author who started the thread.')
 
+    # Continued below...
+```
+
+So far we have added our components. But what if we want to allow the user to pass 
+argument to our spider? For instance, if we want to let our user to specify which 
+sub-forum(s) to crawl, we can add an *argument variable* to our scrape filter `sf` to
+let the user specify the title of the sub-forums to scrape from.
+
+```python
+    # ...Continuation
+ 
+    sf.add_var('sub_forums', default='all',\, 
+               info='A comma separated list of sub-forum titles to scrape from.')
+```
+
+We set the default value of the argument variable called `sub_forums` to 'all'.
+By default, the value passed to an argument variable will be stored as type `str`.
+To change the value type, assign your desired type e.g. `int` to the optional `type` 
+parameter of the `add_var` method.
+
+You can also create your own custom type. In our case, we want to store the
+value passed to our `sub_forums` argument variable as a list. So, we'll just need
+a method to convert the comma separated list string into an actual string.
+
+```python
+def __type_to_list(value):
+    return [value.strip() for value in value.split(',')]
+```
+
+And then we can pass the method `__type_to_list` to the `type` parameter.
+
+```python
+    sf.add_var('sub_forums', default='all', type=MyDomainSpider.__type_to_list,\ 
+               info='A comma separated list of sub-forum titles to scrape from.')
 ```
 
 We have finished creating our spider.
