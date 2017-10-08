@@ -94,7 +94,7 @@ let the user specify the title of the sub-forums to scrape from.
 ```python
     # ...Continuation
  
-    sf.add_var('sub_forums', default='all',\, 
+    sf.add_var('sub_forums', default='all',\
                info='A comma separated list of sub-forum titles to scrape from.')
 ```
 
@@ -115,9 +115,18 @@ def __type_to_list(value):
 And then we can pass the method `__type_to_list` to the `type` parameter.
 
 ```python
+   # ...Continuation
+
     sf.add_var('sub_forums', default='all', type=MyDomainSpider.__type_to_list,\ 
                info='A comma separated list of sub-forum titles to scrape from.')
 ```
+
+We have finished defining our Scrape Filter. In the next section, we'll see how we 
+can use our `ScrapeFilter` object to help our spider filter data easily.
+
+### Scraping And Filtering Data
+
+pass
 
 We have finished creating our spider.
                 
