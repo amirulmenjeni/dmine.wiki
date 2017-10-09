@@ -16,7 +16,11 @@ required to define; an **identifier** token and a **storable** token
 (also called as *argument variable*).
 
 The identifier token is used to *identify* components and its attributes.
-For example, in `post { score > 1 and 'nice' in title}`, we see that we 
+For example, in 
+
+`post { score > 1 and 'nice' in title}`, 
+
+we see that we 
 have `post` as a component, and `score` and `title` as its attributes.
 
 On the other hand, the storable token is used to *store* values, which 
