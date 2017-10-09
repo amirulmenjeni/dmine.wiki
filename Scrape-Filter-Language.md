@@ -25,14 +25,8 @@ have `post` as a component, and `score` and `title` as its attributes.
 
 On the other hand, the storable token is used to *store* values, which 
 is then passed to the `ScrapeFilter` object defined in a spider 
-(see [creating a spider wiki page](Creating-A-Spider) for details).
-
-
-For example, in
-
-`@scan_limit = 99`
-
-`@scan_limit` is a storable
+(see [creating a spider wiki page](Creating-A-Spider) for details). For example, 
+in `@scan_limit = 99`, we see that `@scan_limit` is a storable
 token, and the value token `99` is stored in it. A storable token
 only accepts [value tokens](#value-tokens) 
 (i.e. boolean, string, and integer).
