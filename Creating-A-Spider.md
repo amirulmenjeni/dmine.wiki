@@ -194,5 +194,10 @@ Note that in the example code above, we use `ScrapeFilter.get(component_name)`
 method to get a component object, and `ScrapeFilter.ret(variable_name)` to
 retrieve the value of a given argument variable.
 
+It is *highly recommended* to pass the data as into the output
+stream as a `ComponentLoader` object rather than a
+dictionary object. This allows users to use save the data
+per component as separate files.
+
 That's it! We've finished creating our spider.
                 
