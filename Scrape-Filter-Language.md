@@ -18,7 +18,7 @@ required to define; an **identifier** token and a **storable** token
 The identifier token is used to *identify* components and its attributes.
 For example, in 
 
-`post { score > 1 and 'nice' in title}`, 
+`post { score > 1 and 'nice' in title}`,
 
 we see that we 
 have `post` as a component, and `score` and `title` as its attributes.
@@ -26,7 +26,13 @@ have `post` as a component, and `score` and `title` as its attributes.
 On the other hand, the storable token is used to *store* values, which 
 is then passed to the `ScrapeFilter` object defined in a spider 
 (see [creating a spider wiki page](Creating-A-Spider) for details).
-For example, in `@scan_limit = 99`, `@scan_limit` is a storable
+
+
+For example, in
+
+`@scan_limit = 99`
+
+`@scan_limit` is a storable
 token, and the value token `99` is stored in it. A storable token
 only accepts [value tokens](#value-tokens) 
 (i.e. boolean, string, and integer).
