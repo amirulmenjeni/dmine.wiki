@@ -63,14 +63,56 @@ Operator | Description
 `a <= b` | Returns `True` if `a` is less than or equal to `b`.
 `a > b`  | Returns `True` if `a` is greater than `b`.
 `a >= b` | Returns `True` if `a` is greater than or equal to `b`.
-`a in b` | Returns `True` if the string `b` contains the substring `a`. 
-           <sup>1</sup>
+`a in b` | Returns `True` if the string `b` contains the substring `a`.<sup>1</sup>
 `(...)`  | Used to group a series of boolean operations.
 `not`    | Negate any the returned value of other operators.
 
+*<sup>1</sup> In python `b` must be an iterable. Since SFL does not have an iterable value,
+`b` can only be a string.
+
 ## Basic Syntax
 
+SFL only does two things: Evaluate whether or not a component should be scraped, and
+pass a value to an argument variable of a spider.
 
+The basic syntax for evaluating a some components *comp_1*, *comp_2*, ..., *com_n*
+would look like this:
+
+`comp_1 { *evaluate* } comp_2 { *evaluate* } ... comp_n { *evaluate* }`
+
+The evaluation of each component *comp_i* is done inside the following 
+block of curly braces (`{ ... }`).
+
+Suppose we have a spider that defined some components called `post` and `comment`, and
+post has the attributes `score`, `author`, and `title`, while `comment` has the attributes
+`body` and `score`. Then the syntax for evaluating `post` and `comment` would look
+something like this:
+
+```
+post {score > 1 and 'awesome' in title} and comment {0 < score < 100 and 'nice' in body}
+```
+
+Suppose also that the spider accepts some string value for its argument variable 
+called `sections`. Then we can pass the value like so:
+
+`@sections = 'hot, trending, new'`
+
+SFL ignores whitelines and newlines. This make it possible to create a free style of
+writing the SFL script in a file to be read by **dmine** for data filtering.
+
+```
+@sections = 'hot, trending, new'
+
+post {
+   score > 1 
+   and 'awesome' in title
+   and not ('gore' in title)
+}
+
+comment {
+   0 < score < 100 and 'nice' not in body
+}
+```
 
 # EBNF Expression
 
