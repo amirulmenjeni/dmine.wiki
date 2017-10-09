@@ -168,7 +168,10 @@ def start(self, sf):
       # SFL will determine whether or not the 'sub_forum'
       # component should be scraped.
       if sf.get('sub_forum').should_scrape():
-           yield ComponentLoader('sub_forum')
+           yield ComponentLoader('sub_forum', {
+               'title': sub_forum.title,
+               'thread_count': sub_forum.thread_count
+           })
       
       # Skip scanning the threads of inside this sub-forum
       # if the user specified it.
@@ -187,7 +190,10 @@ def start(self, sf):
           # SFL will determine if this thread should
           # be scraped or not.
           if sf.get('thread').should_scrape():
-              yield ComponentLoader('thread')
+              yield ComponentLoader('thread', {
+                  'title': thread.title,
+                  'author': thread.author 
+              })
 ```
 
 Note that in the example code above, we use `ScrapeFilter.get(component_name)`
