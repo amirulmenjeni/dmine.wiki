@@ -49,6 +49,11 @@ e.g. `"Hello World"`, `'hi'`, or `'c'`.
 
 e.g. the integer `99` or the decimal `99.9999`.
 
+These value tokens can be stored in a list similar to python's list enclosed in `[` and `]`, delimited by comma (`,`).
+A list may also contain another list.
+
+e.g. a list containg all the three value tokens: `[1, 'hello world', [5, 9], false]`.
+
 ### Operator Tokens
 
 The symbols of operators in SFL follows closely the operator symbols
@@ -67,8 +72,7 @@ Operator | Description
 `(...)`  | Used to group a series of boolean operations.
 `not`    | Negate any the returned value of other operators.
 
-*<sup>1</sup> In python `b` must be an iterable. Since SFL does not have an iterable value,
-`b` can only be a string.
+*<sup>1</sup> b must be either a string or a list of value (i.e. `[ val1, val2, ... ]`).
 
 ## Basic Syntax
 
