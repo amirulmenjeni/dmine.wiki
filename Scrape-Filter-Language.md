@@ -118,3 +118,32 @@ comment {
 
 We use EBNF (Extended Baccus-Naur Form) expression to describe SFL
 for concise understanding of its grammar.
+
+The following EBNF defines SFL:
+
+```
+expr ::=
+{
+    { identifier "{" eval "}" }
+    { storable = factor } EOF
+}
+
+eval ::= term ( "and" | "or" ) term { ( "and" | "or" ) term }
+
+term ::= 
+      factor ( "<" | "<=" | ">" | ">=" | "==" | "!=" | ["not"] "in" ) factor
+      { ( "<" | "<=" | ">" | ">=" | "==" | "!=" | ["not"] "in" ) factor }
+    | [ "not" ] term
+
+factor ::=
+          "string"
+        | "number"
+        | "boolean"
+        | "identifier"
+        | "(" eval ")"
+        | "storable"
+        | "["
+             { ("string" | "number" | "boolean" )
+              {, ("string" | "number" | "boolean" } }
+           "]" 
+```
