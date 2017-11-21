@@ -125,30 +125,32 @@ We use EBNF (Extended Baccus-Naur Form) expression to describe SFL
 for concise understanding of its grammar.
 
 The following EBNF defines SFL:
+```   
+     expr ::=                                                                        
+    {                                                                               
+        { identifier "{" eval "}" }                                                 
+        { storable "=" factor  }                                                    
+    }                                                                               
+                                                                                    
+    eval ::= term ( "and" | "or" ) term { ( "and" | "or" )  term }                  
+                                                                                    
+    opt ::= ( "<" | "<=" | ">" | ">=" | "==" | "!=" | ["not"] "in" )                
+                                                                                    
+    term ::=  factor opt factor { opt factor }                                      
+            | [ "not" ] term                                                        
+                                                                                    
+    list ::= "[" { value {, value } } "]"                                           
+                                                                                    
+    value ::= "string" | "number" | "boolean" | list                                
+                                                                                    
+    identifier ::= { "letter" | "_" }+, { "digit" | "letter" | "_" }                
+                                                                                    
+    storable ::= "@", { "letter" | "digit" | "_" }+                                 
+                                                                                    
+    factor ::=                                                                      
+              value                                                                 
+            | identifier                                                            
+            | "(" eval ")"                                                          
+            | storable   
 
-```
-expr ::=
-{
-    { identifier "{" eval "}" }
-    { storable = factor } EOF
-}
-
-eval ::= term ( "and" | "or" ) term { ( "and" | "or" ) term }
-
-term ::= 
-      factor ( "<" | "<=" | ">" | ">=" | "==" | "!=" | ["not"] "in" ) factor
-      { ( "<" | "<=" | ">" | ">=" | "==" | "!=" | ["not"] "in" ) factor }
-    | [ "not" ] term
-
-factor ::=
-          "string"
-        | "number"
-        | "boolean"
-        | "identifier"
-        | "(" eval ")"
-        | "storable"
-        | "["
-             { ("string" | "number" | "boolean" )
-              {, ("string" | "number" | "boolean" } }
-          "]" 
 ```
