@@ -70,6 +70,7 @@ Operator | Description
 `a >= b` | Returns `True` if `a` is greater than or equal to `b`.
 `a in b` | Returns `True` if the string `b` contains the substring `a`.<sup>1</sup>
 `(...)`  | Used to group a series of boolean operations.
+`a search b` | Returns `True` if the string `b` match the regex expression `a`.
 `not`    | Negate any the returned value of other operators.
 
 *<sup>1</sup> b must be either a string or a list of value (i.e. `[ val1, val2, ... ]`).
